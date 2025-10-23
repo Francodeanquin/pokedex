@@ -12,6 +12,7 @@ async function bootstrap() {
       whitelist: true,
       forbidNonWhitelisted: true,
       transformOptions: {
+        enableImplicitConversion: true,
         exposeUnsetFields: false,
       },
       transform: true,
@@ -19,5 +20,6 @@ async function bootstrap() {
   );
 
   await app.listen(process.env.PORT ?? 3000);
+  console.log('App running on port ' + process.env.PORT);
 }
 bootstrap();
